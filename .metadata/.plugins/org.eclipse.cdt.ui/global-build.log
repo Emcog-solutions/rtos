@@ -1,0 +1,39 @@
+08:23:31 **** Incremental Build of configuration Debug for project task_in_rtos ****
+make -j12 all 
+arm-none-eabi-gcc "../Core/Src/main.c" -mcpu=cortex-m3 -std=gnu11 -g3 -DDEBUG -DUSE_HAL_DRIVER -DSTM32F103xB -c -I../Core/Inc -I../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy -I../Drivers/STM32F1xx_HAL_Driver/Inc -I../Drivers/CMSIS/Device/ST/STM32F1xx/Include -I../Drivers/CMSIS/Include -I"D:/emcog/current/egs/task_in_rtos/freertos/include" -I"D:/emcog/current/egs/task_in_rtos/freertos/portable/GCC/ARM_CM3" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Core/Src/main.d" -MT"Core/Src/main.o" --specs=nano.specs -mfloat-abi=soft -mthumb -o "Core/Src/main.o"
+../Core/Src/main.c: In function 'task_adc':
+../Core/Src/main.c:212:44: warning: pointer targets in passing argument 2 of 'HAL_UART_Transmit' differ in signedness [-Wpointer-sign]
+  212 |                 HAL_UART_Transmit(&huart1, "EGS\n\r", 5, 1000);
+      |                                            ^~~~~~~~~
+      |                                            |
+      |                                            char *
+In file included from ../Core/Inc/stm32f1xx_hal_conf.h:338,
+                 from ../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal.h:29,
+                 from ../Core/Inc/main.h:30,
+                 from ../Core/Src/main.c:20:
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:749:79: note: expected 'const uint8_t *' {aka 'const unsigned char *'} but argument is of type 'char *'
+  749 | HAL_StatusTypeDef HAL_UART_Transmit(UART_HandleTypeDef *huart, const uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                                                                ~~~~~~~~~~~~~~~^~~~~
+../Core/Src/main.c: In function 'task_display':
+../Core/Src/main.c:222:44: warning: pointer targets in passing argument 2 of 'HAL_UART_Transmit' differ in signedness [-Wpointer-sign]
+  222 |                 HAL_UART_Transmit(&huart1, "PILLAY\n\r", 8, 1000);
+      |                                            ^~~~~~~~~~~~
+      |                                            |
+      |                                            char *
+../Drivers/STM32F1xx_HAL_Driver/Inc/stm32f1xx_hal_uart.h:749:79: note: expected 'const uint8_t *' {aka 'const unsigned char *'} but argument is of type 'char *'
+  749 | HAL_StatusTypeDef HAL_UART_Transmit(UART_HandleTypeDef *huart, const uint8_t *pData, uint16_t Size, uint32_t Timeout);
+      |                                                                ~~~~~~~~~~~~~~~^~~~~
+arm-none-eabi-gcc -o "task_in_rtos.elf" @"objects.list"   -mcpu=cortex-m3 -T"D:\emcog\current\egs\task_in_rtos\STM32F103C8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="task_in_rtos.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: task_in_rtos.elf
+ 
+arm-none-eabi-size  task_in_rtos.elf 
+arm-none-eabi-objdump -h -S task_in_rtos.elf  > "task_in_rtos.list"
+arm-none-eabi-objcopy  -O ihex task_in_rtos.elf  "task_in_rtos.hex"
+   text	   data	    bss	    dec	    hex	filename
+  12912	     96	   5456	  18464	   4820	task_in_rtos.elf
+Finished building: default.size.stdout
+ 
+Finished building: task_in_rtos.hex
+ 
+Finished building: task_in_rtos.list
+ 

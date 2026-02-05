@@ -1,0 +1,21 @@
+!SESSION 2026-02-05 07:39:25.060 -----------------------------------------------
+eclipse.buildId=Version 1.19.0
+java.version=21.0.3
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=win32, ARCH=x86_64, WS=win32, NL=en_IN
+Command-line arguments:  -os win32 -ws win32 -arch x86_64
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 4 4 2026-02-05 07:39:52.416
+!MESSAGE CubeMX plugin appears to be active, Log4j initialization might be too late.
+
+!ENTRY com.st.stm32cube.ide.mcu.informationcenter 1 1 2026-02-05 07:39:52.416
+!MESSAGE Log4j2 initialized with config file D:\emcog\current\egs\.metadata\.log4j2.xml
+
+!ENTRY com.st.stm32cube.ide.mcu.ide 1 1 2026-02-05 07:39:56.162
+!MESSAGE Started RMI Server, listening on port 41337
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-02-05 07:40:47.039
+!MESSAGE Indexed 'task_in_rtos' (17 sources, 78 headers) in 1.92 sec: 3,647 declarations; 13,278 references; 0 unresolved inclusions; 1 syntax errors; 2 unresolved names (0.012%)
+
+!ENTRY org.eclipse.cdt.core 1 0 2026-02-05 08:17:51.645
+!MESSAGE Indexed 'task_in_rtos' (21 sources, 92 headers) in 1.33 sec: 5,834 declarations; 34,589 references; 0 unresolved inclusions; 1 syntax errors; 2 unresolved names (0.0049%)
